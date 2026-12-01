@@ -1,0 +1,17 @@
+# AGENTS.md · Feria Andina API
+
+## Stack
+- Node + Express + TypeScript en modo estricto.
+- Tests con Vitest + Supertest. Se corren con `npm test`.
+
+## Reglas
+- TypeScript estricto: no usar `any`.
+- Nombres de variables, funciones y rutas en español.
+- Validar los parámetros en la ruta, antes de llamar a los datos: si son inválidos, `400`.
+- Lista vacía = `200` con `[]`. Recurso inexistente = `404`.
+- Errores `500`: mensaje genérico al cliente; el detalle va al log. Nunca devolver `stack` ni `error.message`.
+- Las rutas que modifican datos (`POST`, `PUT`, `DELETE`) exigen el middleware `soloAdmin`.
+- Nada de secretos en el código: se leen de variables de entorno (`process.env`).
+- Las consultas a la base, siempre parametrizadas.
+- No sumar dependencias nuevas sin acordarlo con el equipo.
+- Todo cambio va con sus tests, y los tests prueban la regla de negocio, no solo que «responde 200».
