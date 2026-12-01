@@ -14,7 +14,7 @@ Necesitás Node 20 o más nuevo y git.
 ```bash
 npm install
 npm test            # corre los tests
-npm run typecheck   # revisa los tipos (TypeScript estricto)
+npm run lint        # revisa los tipos (TypeScript estricto)
 ```
 
 ## Parte A · Code review con IA (sin GitHub)
@@ -38,8 +38,8 @@ Si ya tenés tu repo del Módulo 5 con el pipeline andando, usá ese. Si no, sub
    git remote add origin https://github.com/TU-USUARIO/feria-andina-api.git
    git push -u origin main
    ```
-3. En la pestaña **Actions** vas a ver correr el workflow **CI** en verde.
-4. Protegé `main`: **Settings → Branches → Add branch ruleset** (o «Add rule») → rama `main` → marcá **Require a pull request before merging** y **Require status checks to pass** → elegí el check **verificar**. En cuentas gratuitas, esto funciona en repos públicos.
+3. En la pestaña **Actions** vas a ver correr el workflow **CI** (`.github/workflows/ci.yml`, el mismo del manual del M5) en verde.
+4. Protegé `main`: **Settings → Branches → Add branch ruleset** (o «Add rule») → rama `main` → marcá **Require a pull request before merging** y **Require status checks to pass** → elegí el check **test**. En cuentas gratuitas, esto funciona en repos públicos.
 5. Creá una rama, rompé a propósito una regla que tenga test (un código HTTP, el control de acceso…), abrí el PR y mirá el check:
    - Si **falla**: verificá que GitHub no te deje hacer merge.
    - Si **pasa**: encontraste un hueco en los tests. Escribí el test que falta.
