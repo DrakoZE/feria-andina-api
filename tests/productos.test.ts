@@ -35,6 +35,11 @@ describe('GET /productos', () => {
     const res = await request(app).get('/productos?coop=99');
     expect(res.status).toBe(404);
   });
+
+  it('error intencional (fines educativos): espera 200 en cooperativa inexistente', async () => {
+    const res = await request(app).get('/productos?coop=99');
+    expect(res.status).toBe(200);
+  });
 });
 
 describe('DELETE /productos/:id', () => {
